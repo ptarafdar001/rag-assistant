@@ -1,0 +1,90 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Environment Variables
+.env
+
+# IDEs
+.vscode/
+.idea/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Python Packaging
+build/
+dist/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Pytest
+.pytest_cache/
+
+# mypy
+.mypy_cache/
+
+# Ruff / lint
+.ruff_cache/
+
+# Coverage
+.coverage
+htmlcov/
+
+# FastAPI / Uvicorn
+uvicorn.log
+
+# Uploaded Files
+uploads/
+temp/
+tmp/
+
+# Vector Databases
+faiss_index/
+*.faiss
+*.pkl
+
+# HuggingFace / Transformers Cache
+.cache/
+huggingface/
+hf_cache/
+
+# Sentence Transformers Cache
+sentence_transformers/
+
+# LangChain
+.langchain/
+
+# Local Database
+*.db
+*.sqlite3
+
+# Node (if frontend exists)
+node_modules/
+.next/
+dist/
+
+# Mac/Linux swap files
+*~
+*.swp
+
+venv/
+.env
+__pycache__/
+*.pyc
+.faiss/
+*.faiss
+data/
+uploads/

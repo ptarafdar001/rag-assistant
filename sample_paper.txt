@@ -1,0 +1,78 @@
+Title: Dynamic Fault-Aware Task Mapping on Chiplet-Based NoC/NoI Architectures
+Authors: Research Group, IIEST Shibpur
+
+ABSTRACT
+This paper presents a three-phase algorithm for dynamic, fault- and criticality-aware task mapping
+on chiplet-based Network-on-Chip (NoC) and Network-on-Interposer (NoI) architectures. The proposed
+approach addresses the growing need for efficient resource utilization in heterogeneous multi-chiplet
+systems, particularly under fault conditions and varying workload criticality.
+
+1. INTRODUCTION
+Modern high-performance computing increasingly relies on chiplet-based architectures, where multiple
+functional dies are integrated on a common interposer. These systems introduce unique challenges
+for task scheduling and mapping:
+
+- Fault tolerance: Individual chiplet cores may fail during operation.
+- Criticality awareness: Tasks have varying deadlines and importance levels.
+- Heterogeneity: Chiplets may have different ISAs and performance characteristics.
+- Communication overhead: Inter-chiplet communication through NoI incurs higher latency than
+  intra-chiplet NoC hops.
+
+The Network-on-Interposer (NoI) connects chiplets, while each chiplet contains an internal
+Network-on-Chip (NoC) connecting individual cores. Mapping must account for both levels.
+
+2. RELATED WORK
+Prior work on NoC task mapping includes static ILP-based approaches (Hu & Marculescu, 2003)
+and heuristic-based methods (Murali et al., 2004). Chiplet-specific scheduling remains underexplored.
+Fault-tolerant mapping has been studied in mesh NoC topologies (Khdr et al., 2014), but cross-chiplet
+fault propagation in NoI architectures is a novel problem domain.
+
+3. PROPOSED ALGORITHM: THREE-PHASE MAPPING
+
+Phase 1 — DAG-Based Task Clustering:
+Application tasks are modeled as a Directed Acyclic Graph (DAG) where nodes represent tasks
+and edges represent communication dependencies with weights (data volume, deadline sensitivity).
+Tasks are clustered using a communication-affinity metric:
+  affinity(Ti, Tj) = comm_volume(Ti, Tj) / (deadline_slack(Ti) + deadline_slack(Tj))
+High-affinity task pairs are placed in the same cluster to minimize NoI crossings.
+
+Phase 2 — Chiplet-Level Mapping:
+Clusters are mapped to chiplets using a modified bin-packing heuristic. The mapping objective
+minimizes total weighted inter-chiplet communication:
+  minimize Σ w(ci, cj) * hop_count_NoI(chiplet(ci), chiplet(cj))
+where w(ci, cj) is the communication volume between dependent task pair (ci, cj).
+
+Phase 3 — Core-Level Assignment with Fault Awareness:
+Within each chiplet, tasks are assigned to cores using a criticality-priority queue.
+Faulty cores are detected via a lightweight heartbeat protocol (100ms intervals).
+Critical tasks (priority level ≥ 0.8) are migrated within 3 hops of their original core
+to minimize re-mapping overhead.
+
+4. SIMULATION SETUP
+Evaluation uses three simulators:
+- BookSim2: Cycle-accurate NoC traffic simulation
+- LEGOSim: Chiplet-level NoI simulation
+- CHIPSim: Full system integration and fault injection
+
+Workloads: PARSEC benchmark suite (blackscholes, bodytrack, fluidanimate)
+Fault model: Random core failure with MTBF = 10,000 cycles
+
+5. RESULTS
+Compared to baseline round-robin mapping:
+- 23% reduction in average task completion time
+- 31% reduction in NoI traffic volume
+- 15% improvement in fault-recovery latency for critical tasks
+- Energy overhead: +4.2% (acceptable for fault-tolerance gain)
+
+6. CONCLUSION AND FUTURE WORK
+The three-phase algorithm demonstrates significant improvements in fault-aware chiplet mapping.
+Future directions include:
+- ML-guided dynamic re-mapping using reinforcement learning
+- Integration with Edge AI workloads (TinyML, transformer inference)
+- Neuromorphic chiplet configurations for sparse workloads
+- Extension to 3D stacked chiplet architectures
+
+REFERENCES
+[1] Hu, J., Marculescu, R. (2003). Energy-aware mapping for tile-based NoC architectures. ASP-DAC.
+[2] Murali, S., et al. (2004). Mapping and physical planning of networks on chip. DAC.
+[3] Khdr, H., et al. (2014). Thermal-constrained processing core mapping for NoC-based MPSoCs. DATE.
